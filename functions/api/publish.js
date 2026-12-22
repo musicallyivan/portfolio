@@ -65,6 +65,7 @@ export async function onRequestOptions() {
 
 export async function onRequestPost({ request, env }) {
   if (!await verifyAccess(request, env)) return json({ error: "No autorizado. Inicia sesión mediante Cloudflare Access." }, 401);
+  if (!(request.headers.get("content-type") || "").startsWith("application/json")) return json({ error: "Formato no permitido." }, 415);
   if (!env.GITHUB_TOKEN) return json({ error: "Falta configurar el secreto GITHUB_TOKEN en Cloudflare Pages." }, 503);
   let input;
   try { input = await request.json(); } catch { return json({ error: "JSON no válido." }, 400); }

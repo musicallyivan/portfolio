@@ -2136,3 +2136,28 @@ body.mobile-drawer-open {
     bottom: calc(0.75rem + var(--sab));
   }
 }
+
+/* ===== Ajustes: cabecera compacta y menos ruido ===== */
+.hero-main-card{padding-block:1.5rem}
+.hero-title{font-size:clamp(1.8rem,4vw,2.8rem);margin-block:.6rem}
+.hero-desc{max-width:62ch;margin:0 auto 1rem}
+.stats-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem}
+.stats-grid .stat-card{padding:.6rem 1.5rem;min-width:9rem}
+.stats-grid .stat-card:has(#stat-total-stars),.stats-grid .stat-card:has(#stat-total-followers){display:none}
+.stat-number{font-size:1.6rem}
+
+/* Tarjetas */
+.repo-card .badge-public,.repo-card .btn-card-copy,.repo-card .meta-stats{display:none}
+
+/* Sincronizar: solo el icono */
+.btn-sync-github span{display:none}
+.btn-sync-github{width:2.75rem;height:2.75rem;padding:0;justify-content:center;flex:none}
+
+/* Gris más legible */
+.stat-label,.results-info,.card-meta{color:#aab4c8}
+html[data-theme="light"] :is(.stat-label,.results-info,.card-meta),body.light-theme :is(.stat-label,.results-info,.card-meta){color:#46506a}
+
+/* Titular en dos idiomas */
+.t-en{display:none}
+html:lang(en) .t-es{display:none}
+html:lang(en) .t-en{display:inline}
