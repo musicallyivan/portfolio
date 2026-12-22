@@ -1,0 +1,41 @@
+/* Rediseño: tipografía, portada, tarjetas y movimiento */
+body{font-family:"Instrument Sans",system-ui,sans-serif}
+.hero-title,.section-title,.repo-name,.stat-number{font-family:"Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em}
+.hero-title{font-size:clamp(2.2rem,6vw,4.4rem);line-height:1.02;max-width:17ch;margin-inline:auto;text-wrap:balance}
+.section-title{font-size:clamp(2rem,4.5vw,3.2rem)}
+.hero-title .gradient-text{background:linear-gradient(100deg,#22d3ee,#818cf8,#f472b6,#22d3ee) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-main-card{position:relative;overflow:hidden;isolation:isolate}
+.hero-main-card::before{content:"";position:absolute;inset:-60%;z-index:-1;background:conic-gradient(from 0deg,transparent,#22d3ee33,transparent 35%,#a855f733,transparent 70%,#f472b62b,transparent);filter:blur(50px)}
+
+.scroll-bar{position:fixed;inset:0 0 auto;height:3px;z-index:9999;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#22d3ee,#818cf8,#f472b6)}
+
+.repo-card{position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}
+.repo-card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(360px circle at var(--x,50%) var(--y,0),#818cf82e,transparent 70%)}
+.repo-card:hover{transform:translateY(-8px);border-color:#818cf8aa;box-shadow:0 30px 50px -30px #818cf8}
+.repo-card:hover::after{opacity:1}
+.repo-card .card-icon-container{transition:transform .35s}
+.repo-card:hover .card-icon-container{transform:rotate(-8deg) scale(1.15)}
+
+/* Destacados: portada generada, sin necesidad de capturas */
+.repo-card:has(.badge-featured){--h:190}
+.repo-card:has(.badge-featured):nth-child(3n+2){--h:265}
+.repo-card:has(.badge-featured):nth-child(3n){--h:325}
+.repo-card:has(.badge-featured) .card-top-bar{margin:-1px -1px 1rem;min-height:9rem;align-items:flex-start;padding:1rem;border-radius:16px;background:radial-gradient(circle at 80% 20%,hsl(var(--h) 90% 70% / .55),transparent 50%),linear-gradient(135deg,hsl(var(--h) 70% 30%),hsl(calc(var(--h) + 50) 60% 14%))}
+.repo-card:has(.badge-featured) .card-icon-container{width:4.5rem;height:4.5rem;font-size:2rem;align-self:flex-end;background:#ffffff1f;color:#fff}
+.repo-card:has(.badge-featured) .repo-name{font-size:1.7rem}
+
+:focus-visible{outline:3px solid #22d3ee;outline-offset:3px}
+
+@media (prefers-reduced-motion:no-preference){
+  .hero-main-card::before{animation:girar 18s linear infinite}
+  .hero-title .gradient-text{animation:brillo 7s linear infinite}
+  .hero-main-card>*{animation:entrar .8s cubic-bezier(.2,.8,.2,1) both}
+  .hero-main-card>:nth-child(2){animation-delay:.12s}
+  .hero-main-card>:nth-child(3){animation-delay:.24s}
+  .hero-main-card>:nth-child(4){animation-delay:.36s}
+  .repo-card.oculta{opacity:0;translate:0 45px}
+  .repo-card.visible{animation:entrar .7s cubic-bezier(.2,.8,.2,1) backwards}
+}
+@keyframes girar{to{rotate:360deg}}
+@keyframes brillo{to{background-position:300% 0}}
+@keyframes entrar{from{opacity:0;translate:0 45px}}

@@ -784,7 +784,7 @@ function renderProjects() {
             </div>
             <div class="card-badges">
               ${isLive ? `<span class="badge-live-demo"><i class="fa-solid fa-bolt"></i> ${escapeHTML(ui('demoLive'))}</span>` : `<span class="badge-demo-status status-${escapeHTML(repo.demoStatus)}">${escapeHTML(statusLabel)}</span>`}
-              ${repo.featured ? `<span class="badge-featured"><i class="fa-solid fa-star"></i> ${escapeHTML(ui('featured'))}</span>` : ''}
+              ${repo.featured ? `<span class="badge-featured"><i class="fa-solid fa-star"></i> ${document.documentElement.lang === 'en' ? 'Featured' : 'Destacado'}</span>` : ''}
               <span class="badge-public">${escapeHTML(ui('public'))}</span>
             </div>
           </div>

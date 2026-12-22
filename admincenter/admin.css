@@ -36,3 +36,28 @@
 @media(max-width:640px){.language-control{padding:6px 8px}.top-actions{gap:8px}}
 
 .experience-form-actions,.experience-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.experience-actions{margin-top:7px}.experience-actions button{padding:6px 9px;border:1px solid var(--line);border-radius:7px}.experience-form-actions .secondary-btn[hidden]{display:none}
+
+/* ===== Rediseño a juego con el portfolio ===== */
+body{font-family:"Instrument Sans",system-ui,sans-serif}
+h1,h2,h3,.stat-card strong{font-family:"Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em}
+.welcome-card{background:radial-gradient(circle at 85% 20%,#22d3ee33,transparent 45%),linear-gradient(120deg,#1e1b4b,#3b1650);border-radius:24px}
+.welcome-card h2{font-size:clamp(2rem,4vw,3rem)}
+.stat-card,.panel-card{border-radius:20px;transition:transform .3s,border-color .3s,box-shadow .3s}
+.stat-card:hover{transform:translateY(-5px);border-color:#818cf8aa;box-shadow:0 24px 40px -28px #818cf8}
+.panel-card:hover{border-color:#818cf866}
+.primary-btn{background:linear-gradient(100deg,#22d3ee,#818cf8 55%,#f472b6);color:#090d1b;border:0;font-weight:700;transition:transform .2s,filter .2s}
+.primary-btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.quick-row{transition:translate .25s}
+.quick-row:hover{translate:6px 0}
+input:focus,textarea:focus,:focus-visible{outline:2px solid #22d3ee;outline-offset:2px}
+
+@media (prefers-reduced-motion:no-preference){
+  .welcome-card,.stat-card,.panel-card{animation:entrar .6s cubic-bezier(.2,.8,.2,1) backwards}
+  .stat-card:nth-child(2){animation-delay:.08s}
+  .stat-card:nth-child(3){animation-delay:.16s}
+  .stat-card:nth-child(4){animation-delay:.24s}
+  .orbit-one{animation:girar 14s linear infinite}
+  .orbit-two{animation:girar 22s linear infinite reverse}
+}
+@keyframes entrar{from{opacity:0;translate:0 24px}}
+@keyframes girar{to{rotate:360deg}}
